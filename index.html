@@ -105,7 +105,7 @@ footer{padding:0 34px 30px;font-size:14px;color:var(--mut)}
 <section id="sys"><p id="sysnote"></p><div class="tree" id="tree"></div></section>
 </main>
 </div>
-<footer>Categories come from looking at each post's pictures, and a post sits in every category it touches. Posts not sorted yet still have the rough keyword sort. Dates are when each post went up.</footer>
+<footer>Categories come from looking at each post's pictures, and a post sits in every category it touches. Posts not sorted yet still have the rough keyword sort. Dates are when each post went up. The newest saves have no date yet.</footer>
 <script>
 {
 const KW=['Projects','Artists & Designers','Info & Reference','Competitions & Exhibitions','Other'];
@@ -150,7 +150,7 @@ function more(){
   if(shown>=view.length)return;
   let h='';
   for(const p of view.slice(shown,shown+24)){
-    const y=p[4].slice(0,4);
+    const y=p[4]?p[4].slice(0,4):'Recent saves, date not read yet';
     if(y!==lastYr){h+=`<div class="yr">${esc(y)}</div>`;lastYr=y}
     h+=`<a class="r" href="https://www.instagram.com/p/${encodeURIComponent(p[0])}/" target="_blank" rel="noopener noreferrer"><div class="im" data-id="${esc(p[0])}"></div><div class="cap"><span class="a">${esc(p[1])}</span><span class="d">${esc(p[4].replaceAll('-','.'))}</span></div><div class="t">${esc(p[2]==='(캡션 없음)'?'':p[2])}</div></a>`;
   }
