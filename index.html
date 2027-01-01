@@ -163,7 +163,7 @@ io.observe($('more'));
 function setView(v){document.body.classList.toggle('system',v==='system');for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v);if(v==='system')drawTree();if((location.hash==='#system')!==(v==='system'))history.replaceState(null,'',v==='system'?'#system':location.pathname)}
 const fit=(s,px)=>{let w=0,o='';for(const ch of s){w+=/[\u3131-\uD7A3]/.test(ch)?13:7.4;if(w>px)return o+'…';o+=ch}return o};
 function drawTree(){
-  const W=[110,240,200,250],X=[0],G=46,H=24,RG=8;for(let i=1;i<4;i++)X[i]=X[i-1]+W[i-1]+G;
+  const sm=innerWidth<860,W=sm?[78,190,165,200]:[110,240,200,250],X=[0],G=sm?22:46,H=24,RG=8;for(let i=1;i<4;i++)X[i]=X[i-1]+W[i-1]+G;
   const rows=[];let y=0;
   const place=(n,d)=>{
     const ch=d===0?kids['']:d===1?(!focus||focus===n.id?kids[n.id]||[]:[]):d===2&&focus&&path(n.id)[0].id===focus?kids[n.id]||[]:[];
@@ -182,6 +182,7 @@ function drawTree(){
   $('sysnote').innerHTML=focus?`${esc(byId[focus].name)} is open. <button type="button" data-show="${esc(focus)}">Show its ${(cnt[focus]||0).toLocaleString('en')} posts</button> · <button type="button" data-close>Close branch</button>`:'Tap a top category to open its branch. Tap any other box to see its posts. This view is read only.';
 }
 function pick(id){sel={t:'tax',id};setView('index');apply();scrollTo(0,0)}
+let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>{if(document.body.classList.contains('system'))drawTree()},200)});
 $('tree').addEventListener('click',e=>{const g=e.target.closest('.n');if(!g)return;const id=g.dataset.id,d=+g.dataset.d;if(d===0){focus=null;drawTree()}else if(d===1){focus=focus===id?null:id;drawTree()}else pick(id)});
 $('tree').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.n')){e.preventDefault();e.target.closest('.n').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('sysnote').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.show)pick(b.dataset.show);else{focus=null;drawTree()}});
