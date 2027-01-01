@@ -2,7 +2,7 @@
 {
 const KEY='igarc-memo';
 const css=`
-#mtog{position:fixed;left:34px;bottom:22px;z-index:30;font:14px "Noto Sans KR",sans-serif;color:var(--mut);background:var(--bg);padding:4px 0;border:0;cursor:pointer}
+#mtog{font:inherit;text-transform:inherit;letter-spacing:inherit;color:var(--mut);background:none;padding:0;border:0;cursor:pointer}
 #mtog:hover,body.memo #mtog{color:var(--ink)}
 body.memo #mtog::before{content:"— "}
 body.memo{cursor:crosshair}
@@ -29,14 +29,15 @@ body.memo #mpanel{display:flex}
 #mpanel .min #mlist,#mpanel.min footer{display:none}
 #mpanel.min #mlist{display:none}
 #mhint{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:32;background:var(--ink);color:var(--bg);font:13px "Noto Sans KR",sans-serif;padding:6px 12px;display:none}
-@media(max-width:860px){#mtog{left:18px;bottom:14px}#mpanel{right:10px;left:10px;bottom:56px;width:auto;max-height:45vh}}
+@media(max-width:860px){#mpanel{right:10px;left:10px;bottom:56px;width:auto;max-height:45vh}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const mk=(t,a={},h='')=>{const e=document.createElement(t);Object.assign(e,a);if(h)e.innerHTML=h;return e};
 const tog=mk('button',{id:'mtog',type:'button',textContent:'Memo'});
 const panel=mk('section',{id:'mpanel'},`<header><b>Memo</b><span id="mcount"></span><button type="button" id="mmin">Hide list</button></header><div id="mlist"></div><footer><button type="button" id="mcopy">Copy all</button><button type="button" id="mclear">Clear</button><button type="button" id="mexit">Done</button></footer>`);
 const hint=mk('div',{id:'mhint'});
-document.body.append(tog,panel,hint);
+const cnt=document.getElementById('count');if(cnt)cnt.before(tog);else document.body.append(tog);
+document.body.append(panel,hint);
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let notes=[];try{notes=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){notes=[]}
