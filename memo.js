@@ -6,6 +6,7 @@ const css=`
 #mtog:hover,body.memo #mtog{color:var(--ink)}
 body.memo #mtog::before{content:"— "}
 body.memo{cursor:crosshair}
+body.memo #list:hover .r{opacity:1}
 body.memo a,body.memo button,body.memo .n{cursor:crosshair}
 .mpin{position:absolute;z-index:25;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 11px/22px "Noto Sans KR",sans-serif;text-align:center;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 2px var(--bg)}
 body:not(.memo) .mpin{display:none}
@@ -59,7 +60,7 @@ function pins(){
   notes.forEach((n,i)=>{if(n.v!==k)return;const p=mk('div',{className:'mpin',textContent:i+1,title:n.text});p.dataset.i=i;p.style.left=Math.min(n.x*W/n.w,W-14)+'px';p.style.top=n.y+'px';document.body.appendChild(p)});
 }
 function list(){
-  $('mcount').textContent=notes.length?notes.length+' notes':'';
+  $('mcount').textContent=notes.length?notes.length+(notes.length>1?' notes':' note'):'';
   $('mlist').innerHTML=notes.length?notes.map((n,i)=>`<div class="it" data-i="${i}"><span class="no">${i+1}</span><span class="wh">${esc(n.view)} · ${esc(n.target)}</span><span class="tx">${esc(n.text)}</span><span class="ac"><button type="button" data-a="edit">Edit</button><button type="button" data-a="del">Delete</button></span></div>`).join(''):'<p class="emp">Tap anything on the page to add a note.</p>';
   pins();upd();
 }
@@ -94,7 +95,7 @@ $('mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('mcopy').addEventListener('click',async()=>{
   if(!notes.length){flash('No notes yet');return}
   const txt='Archive site fixes ('+location.href.split('#')[0]+')\n'+notes.map((n,i)=>`${i+1}. [${n.view}] ${n.target}\n   → ${n.text}`).join('\n');
-  try{await navigator.clipboard.writeText(txt);flash('Copied '+notes.length+' notes')}
+  try{await navigator.clipboard.writeText(txt);flash('Copied '+notes.length+(notes.length>1?' notes':' note'))}
   catch(e){const ta=mk('textarea');ta.value=txt;ta.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();flash(ok?'Copied '+notes.length+' notes':'Couldn’t copy. Select the list and copy it by hand.')}
 });
 $('mclear').addEventListener('click',()=>{const b=$('mclear');if(b.dataset.s){notes=[];save();list();b.textContent='Clear';delete b.dataset.s}else{b.textContent='Tap again to clear all';b.dataset.s=1;setTimeout(()=>{b.textContent='Clear';delete b.dataset.s},3000)}});
