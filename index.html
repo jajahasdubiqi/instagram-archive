@@ -163,7 +163,7 @@ io.observe($('more'));
 function setView(v){document.body.classList.toggle('system',v==='system');for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v);if(v==='system')drawTree();if((location.hash==='#system')!==(v==='system'))history.replaceState(null,'',v==='system'?'#system':location.pathname)}
 const fit=(s,px)=>{let w=0,o='';for(const ch of s){w+=/[\u3131-\uD7A3]/.test(ch)?13:7.4;if(w>px)return o+'…';o+=ch}return o};
 function drawTree(){
-  const sm=innerWidth<860,W=sm?[78,190,165,200]:[110,240,200,250],X=[0],G=sm?22:46,H=24,RG=8;for(let i=1;i<4;i++)X[i]=X[i-1]+W[i-1]+G;
+  const sm=innerWidth<860,W=sm?[100,180,160,200]:[110,240,200,250],X=[0],G=sm?22:46,H=24,RG=8;for(let i=1;i<4;i++)X[i]=X[i-1]+W[i-1]+G;
   const rows=[];let y=0;
   const place=(n,d)=>{
     const ch=d===0?kids['']:d===1?(!focus||focus===n.id?kids[n.id]||[]:[]):d===2&&focus&&path(n.id)[0].id===focus?kids[n.id]||[]:[];
