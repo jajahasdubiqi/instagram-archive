@@ -20,7 +20,7 @@ A personal index of ~5,000 posts the owner saved on Instagram, with live Instagr
 
 ## Files
 - `index.html` — the whole page (HTML, CSS, JS inline). Loads the three data files with `fetch`.
-- `favicon.svg` — tab icon, traced from a stele the owner made, black on a white square with a black border (1 of 16 px), cropped at the bottom. Its width is exactly 8 of 16 px so it sits centred in the tab. Included as `favicon.svg?v=5`; bump `v` when it changes.
+- `favicon.svg` — tab icon: the top of a stele the owner made, traced from a photo, black on a white square with no border. It fills the full width at the bottom edge and starts 6 of 16 px down. Included as `favicon.svg?v=6`; bump `v` when it changes.
 - `memo.js` — memo mode. Included as `memo.js?v=4`; bump `v` whenever you change it so browsers don't keep the old copy.
 - `data/posts.json` — array, newest post date first. Each row: `[shortcode, account, caption_first_line, keywordIndex, date]`.
   - `keywordIndex` is the old rough keyword sort (0 Projects, 1 Artists & Designers, 2 Info & Reference, 3 Competitions & Exhibitions, 4 Other, -1 none). Kept as "Keyword sort (rough)".
