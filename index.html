@@ -65,6 +65,7 @@ body.system #sys{display:block}body.system #idx{display:none}
 .tree text{fill:var(--ink);font-size:13px;dominant-baseline:middle}
 .tree .c{fill:var(--mut);font-size:11px;text-anchor:end}
 footer{padding:0 34px 30px;font-size:14px;color:var(--mut)}
+#ftog{display:none;color:var(--mut);min-height:32px;margin:0 0 14px}
 @media(max-width:860px){
  .top{position:static;padding:20px 18px}
  .wrap{display:block;padding:0 18px 60px}
@@ -81,7 +82,6 @@ footer{padding:0 34px 30px;font-size:14px;color:var(--mut)}
  body:not(.fopen) .fl{display:none}
  body.system .fl,body.system #ftog,body.system #q,body.system #sort{display:none}
 }
-#ftog{display:none;color:var(--mut);min-height:32px;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -209,6 +209,6 @@ $('crumb').addEventListener('click',e=>{if(e.target.id==='clr'){sel=null;apply()
 })();
 }
 </script>
-<script src="memo.js?v=3"></script>
+<script src="memo.js?v=4"></script>
 </body>
 </html>
