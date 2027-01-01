@@ -21,9 +21,9 @@ A personal index of ~5,000 posts the owner saved on Instagram, with live Instagr
 ## Files
 - `index.html` — the whole page (HTML, CSS, JS inline). Loads the three data files with `fetch`.
 - `memo.js` — memo mode. Included as `memo.js?v=4`; bump `v` whenever you change it so browsers don't keep the old copy.
-- `data/posts.json` — array, newest save first. Each row: `[shortcode, account, caption_first_line, keywordIndex, date]`.
+- `data/posts.json` — array, newest post date first. Each row: `[shortcode, account, caption_first_line, keywordIndex, date]`.
   - `keywordIndex` is the old rough keyword sort (0 Projects, 1 Artists & Designers, 2 Info & Reference, 3 Competitions & Exhibitions, 4 Other, -1 none). Kept as "Keyword sort (rough)".
-  - `date` is `YYYY-MM-DD` read from the post. The newest 67 saves have `""` because their dates weren't read yet; they show at the top under "Recent saves, date not read yet". Don't fill dates from the shortcode: that estimate is off by days.
+  - `date` is `YYYY-MM-DD` in UTC, read from `taken_at` in the post page's HTML (fetch `/p/<code>/` with `Accept: text/html`; no login needed). Don't use the time shown next to the caption (it changes when the caption is edited) or an estimate from the shortcode (off by days). Rows with `""` show under "Recent saves, date not read yet"; none are blank now.
 - `data/taxonomy.json` — category tree, 132 nodes `{id, name, parent}`. Top level: `arch`, `des`, `craft`, `art`, `rt` (Research & Technology), `info`, `other`. Ids look like `des.fur.chair`. To rename or move a category, edit only this file; posts reference ids.
 - `data/tags.json` — `{shortcode: [leaf ids]}`. Only 100 posts are sorted so far; ancestors are computed on the page.
 
@@ -51,7 +51,6 @@ A personal index of ~5,000 posts the owner saved on Instagram, with live Instagr
 ## Open items
 1. **Memos across devices.** Needs a database. Firebase was recommended (free plan doesn't pause, easy Google login, rules can make it owner-only); Supabase and Cloudflare D1 were the alternatives, and writing memos into the Notion REFERENCE DB's Note column was also floated. Not decided yet.
 2. **Sort the remaining ~4,899 saves** into the taxonomy.
-3. **Fill dates** for the 67 newest saves (read them from the posts).
-4. **New saves:** there is no way to read the Instagram saved list from outside the owner's signed-in browser, so updates are done by hand (read the saved list in their browser, or they share post links).
-5. **Domain and name**, later. Account subdomain and Worker name were chosen to fit a "stele" theme.
-6. Maybe make the repo private later (Cloudflare doesn't need it public).
+3. **New saves:** there is no way to read the Instagram saved list from outside the owner's signed-in browser, so updates are done by hand (read the saved list in their browser, or they share post links).
+4. **Domain and name**, later. Account subdomain and Worker name were chosen to fit a "stele" theme.
+5. Maybe make the repo private later (Cloudflare doesn't need it public).
